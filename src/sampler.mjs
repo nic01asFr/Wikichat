@@ -588,6 +588,7 @@ export async function spawnHeadless(projectPath, prompt, options = {}) {
       projectPath, prompt, name, model, timeoutMs, spawnedBy,
       mode: permission.mode, bypassAutorise: options.bypassAutorise === true,
       allowedTools: listeOutils(allowedTools), branche,
+      ...(options.agent ? { agent: options.agent } : {}),
       conversation: branche ? null : (options.atelierConversation || recall(name, "__atelier_conversation") || null),
     });
     // Une branche n'existe qu'avec les gardes de l'Atelier : pas de repli local
