@@ -309,3 +309,21 @@ test.after(() => {
   process.chdir(os.tmpdir());
   try { fs.rmSync(RACINE, { recursive: true, force: true }); } catch { /* Windows : fichier encore ouvert */ }
 });
+
+test("agent du Pilote (trigger cron) : la demande porte son identifiant ; un réveil, non", async () => {
+  configureTriggers({
+    spawnFn: async (params) => spawnHeadless(params.repo_path, params.prompt, params),
+    budgetCheckFn: () => null,
+  });
+  const params = { name: "agent-pilote", repo_path: PROJET, prompt: "Mission", timeoutMs: 30_000 };
+  registerTrigger({ id: "agent-pilote", type: "cron", enabled: false, config: { schedule: "0 4 * * *" }, action: { type: "spawn_session", params } });
+  registerTrigger({ id: "t-reveil-agent", type: "mention", enabled: false, config: { target_name: "reveil-agent" },
+    action: { type: "spawn_session", params: { ...params, name: "reveil-agent" } } });
+
+  reinitialiser();
+  await fireTrigger("agent-pilote", { force: true, source: "cron" });
+  await fireTrigger("t-reveil-agent", { force: true, source: "mention:m3" });
+  const parNom = Object.fromEntries(atelier.demandes.map((d) => [d.nom, d]));
+  assert.equal(parNom["agent-pilote"].agent, "agent-pilote");
+  assert.equal(parNom["reveil-agent"].agent, undefined, "un réveil garde son propre message");
+});

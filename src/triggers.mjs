@@ -688,6 +688,9 @@ async function _runSpawnAction(t, params, source, message = null) {
       // J-b3 : un trigger planifié travaille sur une branche (auto) ; un réveil, non.
       politiqueBranche: t.branche ?? brancheDesParams ?? "auto",
       planifie: t.type === "cron",
+      // Un agent du Pilote est un trigger cron : l'Atelier le lance par sa
+      // définition (lancer_l_agent). Un réveil garde son propre message.
+      ...(t.type === "cron" ? { agent: t.id } : {}),
     });
     sysMsg("coordination",
       `🔔 [trigger ${t.id}] ${result?.success ? "✅" : "❌"} spawn "${params.name}" (${params.mode || "headless"})`);

@@ -47,6 +47,9 @@ export function configAtelier() {
     projetDefaut: process.env.WIKICHAT_ATELIER_PROJET_DEFAUT || "default",
     delaiMs: parseInt(process.env.WIKICHAT_ATELIER_DELAI_MS || "20000", 10),
     pasSuiviMs: parseInt(process.env.WIKICHAT_ATELIER_SUIVI_MS || "2000", 10),
+    // Marge sur la durée plafonnée avant de conclure « timeout » : c'est
+    // l'Atelier qui coupe, pas nous.
+    margeSuiviMs: 60_000,
     repli: String(process.env.WIKICHAT_LANCEUR_REPLI ?? "1").trim() !== "0",
   };
 }
@@ -102,6 +105,10 @@ export function lireCleAtelier(cfg = configAtelier()) {
  *   @param {string}  [p.model]
  *   @param {string}  [p.conversation]   conversation Atelier déjà tenue par l'agent
  *   @param {string[]}[p.allowedTools]   liste fixée par l'appelant (Pilote)
+ *   @param {string}  [p.agent]          identifiant d'un agent du Pilote : l'Atelier le
+ *                                        lance alors par sa définition (lancer_l_agent) —
+ *                                        consigne, modèle, outils et durée de l'agent —
+ *                                        et ignore message, modèle et durée envoyés ici.
  */
 export function demandeDeLancement(p, cfg = configAtelier()) {
   const corps = {
@@ -119,6 +126,7 @@ export function demandeDeLancement(p, cfg = configAtelier()) {
   if (p.conversation) corps.conversation = p.conversation;
   if (p.branche) corps.branche = p.branche;
   if (Array.isArray(p.allowedTools) && p.allowedTools.length) corps.outils = p.allowedTools.map(String);
+  if (p.agent) corps.agent = String(p.agent);
   return corps;
 }
 
@@ -181,8 +189,12 @@ export async function lancerParAtelier(p) {
   }
 
   // Le tour tourne dans l'Atelier ; on le suit jusqu'à sa fin, avec une marge
-  // sur la durée plafonnée (c'est l'Atelier qui coupe, pas nous).
-  const limite = Date.now() + (p.timeoutMs || 5 * 60 * 1000) + 60_000;
+  // sur la durée plafonnée (c'est l'Atelier qui coupe, pas nous). La durée qui
+  // compte est celle que l'Atelier a retenue : pour un agent du Pilote, la
+  // sienne, pas celle demandée ici.
+  const retenueS = Number(lancement.plafonds?.duree_s);
+  const dureeMs = retenueS > 0 ? retenueS * 1000 : (p.timeoutMs || 5 * 60 * 1000);
+  const limite = Date.now() + dureeMs + (cfg.margeSuiviMs ?? 60_000);
   let dernier = lancement;
   while (Date.now() < limite) {
     await new Promise((r) => setTimeout(r, cfg.pasSuiviMs));

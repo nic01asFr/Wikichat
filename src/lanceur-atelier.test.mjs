@@ -31,7 +31,7 @@ function cfg(extra = {}) {
 }
 
 /** Faux Atelier : consigne les appels, rejoue un scénario de suivi. */
-function fauxAtelier({ etats = ["en_cours", "fini"], statut = 202, erreur = null, jeter = null } = {}) {
+function fauxAtelier({ etats = ["en_cours", "fini"], statut = 202, erreur = null, jeter = null, plafonds = undefined } = {}) {
   const appels = [];
   let n = 0;
   const fetchImpl = async (url, init) => {
@@ -44,7 +44,7 @@ function fauxAtelier({ etats = ["en_cours", "fini"], statut = 202, erreur = null
       if (statut !== 202) return repondre(statut, { statut: "refus", erreur });
       return repondre(202, { statut: "fait", lancement: {
         id: "lc-20260926-0000abcd", conversation: corps.conversation || "conv-42", etat: "en_cours",
-        mode: corps.mode || "acceptEdits", avertissements: [] } });
+        mode: corps.mode || "acceptEdits", avertissements: [], ...(plafonds ? { plafonds } : {}) } });
     }
     if (init.method === "GET") {
       const etat = etats[Math.min(n++, etats.length - 1)];
@@ -102,6 +102,33 @@ test("demande : origine, projet, identité, mode, durée, outils", () => {
   const def = demandeDeLancement({ projectPath: RACINE, prompt: "p", mode: "bypassPermissions", bypassAutorise: true }, cfg());
   assert.equal(def.mode_de_la_definition, true);
   assert.equal(def.projet, "default");
+});
+
+test("agent du Pilote : la demande porte son identifiant ; sans lui, rien ne change", () => {
+  const d = demandeDeLancement({ projectPath: path.join(PROJETS, "bati-3d"), prompt: "p", name: "agent-bati-3d", agent: "agent-bati-3d" }, cfg());
+  assert.equal(d.agent, "agent-bati-3d");
+  const sans = demandeDeLancement({ projectPath: path.join(PROJETS, "bati-3d"), prompt: "p", name: "x" }, cfg());
+  assert.equal("agent" in sans, false);
+});
+
+test("suivi : jusqu'à la durée que l'Atelier a retenue, pas celle demandée", async () => {
+  // L'Atelier applique la durée de l'agent (duree_min) : wikichat ne doit pas
+  // conclure « timeout » à sa propre durée de 5 min alors que l'agent travaille.
+  const { fetchImpl } = fauxAtelier({ etats: Array(20).fill("en_cours").concat(["fini"]), plafonds: { duree_s: 30 } });
+  const r = await lancerParAtelier({
+    projectPath: RACINE, prompt: "p", name: "A", timeoutMs: 1, cfg: cfg({ margeSuiviMs: 0 }), fetchImpl,
+  });
+  assert.equal(r.success, true, r.stderr);
+  assert.equal(r.etat, "fini");
+});
+
+test("suivi : sans plafond rendu, la durée demandée borne toujours le suivi", async () => {
+  const { fetchImpl } = fauxAtelier({ etats: ["en_cours"] });
+  const r = await lancerParAtelier({
+    projectPath: RACINE, prompt: "p", name: "B", timeoutMs: 30, cfg: cfg({ margeSuiviMs: 0 }), fetchImpl,
+  });
+  assert.equal(r.success, false);
+  assert.match(r.stderr, /timeout/);
 });
 
 test("tour suivi jusqu'à sa fin : succès, texte, conversation et mode rendus", async () => {
