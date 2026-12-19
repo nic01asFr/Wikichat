@@ -45,7 +45,7 @@ function blocFonctionnalites(v) {
   const l = v.fonctionnalites || [];
   if (!l.length) return "";
   return `<section class="features" id="fonctionnalites">
-    <h2><span class="sec-label">Capacités</span> ${echapper(v.titreFonctionnalites || "Ce que tu peux faire")}</h2>
+    <h2><span class="sec-label">Capacités</span> ${echapper(v.titreFonctionnalites || "Ce qu’il permet")}</h2>
     <div class="feat-list">
 ${l.map((f) => `      <article>
         <h3>${echapper(f.titre)}</h3>
