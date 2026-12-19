@@ -393,6 +393,7 @@ export function rendreHtml(v, base = BASE) {
     <p>${echapper(v.nom)} — MIT · <a href="${echapper(v.depot)}">${echapper(depotCourt)}</a></p>
     <p>Même langage visuel que le Pilote du service. Doc technique dans le dépôt.</p>
   </footer>
+  <script src="https://nic01asfr.github.io/reseau.js" data-projet="wikichat" defer></script>
 </body>
 </html>
 `;
