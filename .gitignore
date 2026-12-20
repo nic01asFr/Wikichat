@@ -36,3 +36,4 @@ wikichat-memory-staging/
 .mcp.json
 .env
 .env.*
+site/dist/

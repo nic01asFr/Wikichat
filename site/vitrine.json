@@ -1,142 +1,474 @@
 {
+  "moteur": 1,
+  "slug": "wikichat",
   "nom": "WikiChat",
-  "pitch": "La collaboration entre projets et agents Claude Code — mémoire partagée, sessions qui se parlent, travail délégué quand un événement le justifie. Tout reste sur la machine.",
-  "couleur": "#d97757",
-  "tags": ["Projets", "Agents", "Collaboration", "Local", "Claude Code"],
-  "depot": "https://github.com/nic01asFr/Wikichat",
-  "points": [
+  "depot": "nic01asFr/Wikichat",
+  "base": "/Wikichat/",
+  "registre": "produit",
+  "hote": null,
+  "licence": "MIT",
+  "techs": [
+    "claude",
+    "mcp"
+  ],
+  "maj": "2026-12-20",
+  "inventaire": [
     {
-      "titre": "Projets reliés par la mémoire",
-      "texte": "Ce qu’un dépôt a capitalisé devient trouvable depuis un autre. Les agents ne repartent plus de zéro à chaque projet."
-    },
-    {
-      "titre": "Agents qui collaborent",
-      "texte": "Sessions nommées, canaux, DM, réveil d’un agent hors ligne : la coordination passe par WikiChat, pas par le copier-coller."
-    },
-    {
-      "titre": "Humain dans la boucle",
-      "texte": "Le Pilote propose ; la personne valide ou rejette. Les agents travaillent, les décisions structurantes restent humaines."
-    },
-    {
-      "titre": "Allumés seulement quand il faut",
-      "texte": "Détecteurs locaux sur commits, artefacts, échéances. Pas de veilleur qui poll pour rien — spawn borné, puis sortie."
-    },
-    {
-      "titre": "Zéro coût au repos",
-      "texte": "Service dormant à 0 % CPU. Il s’éveille avec les sessions et se rendort quand elles se ferment."
+      "cle": "outils",
+      "fichier": "src/tools.mjs",
+      "motif": "^\\s*server\\.tool\\(",
+      "attendu": 53
     }
   ],
-  "titreFonctionnalites": "Ce qu’il permet",
-  "fonctionnalites": [
-    {
-      "titre": "Mémoire transverse entre projets",
-      "texte": "Une base de connaissance qui traverse les dépôts : ce qui a été capitalisé en clôturant un projet redevient trouvable depuis un autre. Avant d’implémenter, une recherche évite de redériver ce qui est déjà fixé.",
-      "pourQui": "Dès qu’il y a plus d’un projet qui se ressemble."
+  "image": {
+    "src": "assets/pilote.webp",
+    "alt": {
+      "fr": "Le Pilote de WikiChat en mode démonstration : agents planifiés à gauche, propositions à valider au centre, garde-fous en dessous.",
+      "en": "The WikiChat Pilot in demonstration mode: scheduled agents on the left, proposals to approve in the centre, safeguards below."
     },
-    {
-      "titre": "Sessions et agents reliés",
-      "texte": "Chaque fenêtre Claude Code s’enregistre sous un nom. Canaux thématiques, messages directs, artefacts partagés : elles se coordonnent sans recopier le contexte d’un onglet à l’autre. Un agent nommé hors ligne peut être réveillé quand on lui écrit et qu’on attend une réponse.",
-      "pourQui": "Quand projets et agents travaillent en parallèle."
-    },
-    {
-      "titre": "Surveillance événementielle",
-      "texte": "Des détecteurs locaux surveillent commits, branches, fichiers, artefacts, tâches expirées. Tant qu’il ne se passe rien, le quota n’est pas consommé. Quand un motif correspond, un agent headless est lancé pour le traitement — puis il sort.",
-      "pourQui": "Pour une veille permanente sans veilleur permanent."
-    },
-    {
-      "titre": "Délégation (spawn)",
-      "texte": "Depuis une session, une tâche bornée se lance dans un dépôt : revue, audit, exploration. L’agent écrit dans `.wikichat/artifacts/`, signale le résultat et s’arrête. Des plafonds bornent le nombre de sessions et la durée des daemons.",
-      "pourQui": "Quand une tâche mérite une autre paire de mains, sans mobiliser toute l’attention."
-    },
-    {
-      "titre": "Capitalisation de projet",
-      "texte": "En fin de course, le projet se clôture : synthèse structurée (doc, livrables, rétro, capitalisation), diffusion sur le réseau, absorption dans la mémoire transverse. Le prochain projet similaire part moins de zéro.",
-      "pourQui": "Pour que l’apprentissage survive à la session."
-    },
-    {
-      "titre": "Service dormant",
-      "texte": "Installé au logon, WikiChat reste à 0 % CPU tant qu’aucune session nommée n’est là. Il s’éveille à l’ouverture de Claude Code et se rendort après une période de grâce. Cette porte peut être désarmée si des routines doivent tourner la nuit.",
-      "pourQui": "Machine de travail au quotidien, sans bruit de fond."
-    },
-    {
-      "titre": "Pilote — file d’approbation",
-      "texte": "Agents planifiés et propositions à valider : lancer, poursuivre, valider ou rejeter. Même langage visuel que cette page — c’est l’interface du service pour garder l’humain dans la boucle.",
-      "pourQui": "Quand la collaboration entre agents et projets passe par un accord humain."
-    }
-  ],
-  "encart": {
-    "titre": "Sur l’abonnement, pas sur l’API",
-    "texte": "Les agents que WikiChat lance sont des sessions Claude Code. Aucune clé API à provisionner — le quota, c’est le tien, borné par des plafonds de sessions et de durée.",
-    "lien": {
-      "libelle": "Voir l’installation",
-      "url": "https://github.com/nic01asFr/Wikichat/blob/main/docs/setup/INSTALL.md"
-    }
+    "largeur": 1280,
+    "hauteur": 800
   },
-  "produit": {
-    "accroche": "WikiChat est le service local qui fait collaborer projets et agents : mémoire transverse, coordination entre sessions, et délégation à la demande — sur 127.0.0.1, sans clé API.",
-    "chiffres": [
-      { "valeur": "0", "libelle": "clé API à fournir" },
-      { "valeur": "0 %", "libelle": "CPU au repos (dormant)" },
-      { "valeur": "∞", "libelle": "projets & agents reliés localement" }
-    ],
-    "titreSequence": "Le parcours",
-    "sequence": [
+  "fr": {
+    "titre": "WikiChat : projets et agents Claude Code qui collaborent, en local",
+    "description": "Serveur MCP local qui relie projets et agents Claude Code : mémoire partagée, sessions qui se parlent, délégation à la demande, sans clé API.",
+    "sur": "Coordination des agents",
+    "h1": "Des projets et des agents qui travaillent ensemble",
+    "chapo": "La collaboration entre projets et agents Claude Code : mémoire partagée, sessions qui se parlent, travail délégué quand un événement le justifie. Tout reste sur la machine.",
+    "actions": [
       {
-        "titre": "Installer le service",
-        "texte": "Clone, npm install, service de fond au logon — ou npm start. Le serveur écoute en local."
+        "texte": "Démarrer",
+        "href": "#s-demarrer-5"
       },
       {
-        "titre": "Brancher Claude Code",
-        "texte": "Une URL SSE. L’overlay pose skill, commandes et hook de courrier. Chaque conversation s’enregistre une seule fois."
-      },
-      {
-        "titre": "Les projets se souviennent",
-        "texte": "search_knowledge — ce qui est déjà fixé dans d’autres dépôts remonte avant d’être redérivé."
-      },
-      {
-        "titre": "Les agents collaborent",
-        "texte": "Mention, commit détecté, tâche bornée : un agent agit dans le bon projet puis rend la main."
-      },
-      {
-        "titre": "Valider ce qui compte",
-        "texte": "Pilote et file d’approbation pour garder la main ; clôture de projet pour capitaliser."
+        "texte": "Code source",
+        "href": "https://github.com/nic01asFr/Wikichat"
       }
     ],
-    "titreContextes": "Quand ça compte",
-    "contextes": [
+    "sections": [
       {
-        "titre": "Plusieurs projets en parallèle",
-        "texte": "La mémoire transverse et les canaux projet relient ce qui se construit d’un dépôt à l’autre.",
-        "pourquoi": "Sinon chaque CLAUDE.md reste une île."
+        "slot": "promesse",
+        "titre": "Des projets et des agents qui collaborent",
+        "texte": [
+          "WikiChat est le service local qui fait collaborer projets et agents Claude Code : mémoire transverse, coordination entre sessions et délégation à la demande, sur 127.0.0.1, sans clé API."
+        ],
+        "chiffres": [
+          {
+            "valeur": "{{outils}}",
+            "libelle": "outils MCP"
+          },
+          {
+            "valeur": "0",
+            "libelle": "clé API à fournir"
+          },
+          {
+            "valeur": "0 %",
+            "libelle": "CPU au repos (service dormant)"
+          }
+        ],
+        "points": [
+          {
+            "titre": "Projets reliés par la mémoire",
+            "texte": "Ce qu’un dépôt a capitalisé devient trouvable depuis un autre. Les agents ne repartent plus de zéro à chaque projet."
+          },
+          {
+            "titre": "Agents qui collaborent",
+            "texte": "Sessions nommées, canaux, messages directs, réveil d’un agent hors ligne : la coordination passe par WikiChat, pas par le copier-coller."
+          },
+          {
+            "titre": "Humain dans la boucle",
+            "texte": "Le Pilote propose ; la personne valide ou rejette. Les agents travaillent, les décisions structurantes restent humaines."
+          },
+          {
+            "titre": "Allumés seulement quand il faut",
+            "texte": "Des détecteurs locaux surveillent commits, artefacts et échéances. Aucun veilleur n’interroge en boucle : un agent borné est lancé, puis il sort."
+          }
+        ]
       },
       {
-        "titre": "Plusieurs agents ensemble",
-        "texte": "Une session code, une autre revue, un headless sur une tâche : elles se parlent et se réveillent via WikiChat.",
-        "pourquoi": "Sinon, c’est la personne qui sert de bus de messages entre onglets."
+        "slot": "apercu",
+        "titre": "Le Pilote : agents planifiés et file d’approbation",
+        "texte": [
+          "L’interface du service, sur http://localhost:3777/pilote. La capture montre le mode démonstration, avec des données fictives."
+        ],
+        "points": [
+          {
+            "texte": "À gauche, les agents planifiés : leur rythme (cron), leur état et le nombre de propositions en attente."
+          },
+          {
+            "texte": "Au centre, ce qui attend une décision : chaque proposition se valide ou se rejette ; l’agent propose, il n’écrit pas."
+          },
+          {
+            "texte": "En dessous, le déclenchement, le périmètre et les garde-fous : dossier de travail, outils autorisés, plafond par jour."
+          }
+        ]
       },
       {
-        "titre": "Travail qui doit tourner sans présence humaine",
-        "texte": "Triggers et Pilote : un événement ou une échéance lance un agent borné ; ce qui engage reste à valider.",
-        "pourquoi": "Un daemon qui interroge en boucle consomme le quota pour rien."
+        "slot": "capacites",
+        "titre": "Ce qu’il permet",
+        "cartes": [
+          {
+            "titre": "Un serveur MCP de coordination",
+            "texte": "WikiChat expose {{outils}} outils MCP : identité, messages et canaux, mémoire et connaissance, projets, délégation, routines et déclencheurs. Claude Code s’y branche par un pont stdio ; d’autres clients MCP passent par SSE."
+          },
+          {
+            "titre": "Mémoire transverse entre projets",
+            "texte": "Une base de connaissance qui traverse les dépôts : ce qui a été capitalisé en clôturant un projet redevient trouvable depuis un autre. Avant d’implémenter, une recherche évite de redériver ce qui est déjà fixé."
+          },
+          {
+            "titre": "Sessions et agents reliés",
+            "texte": "Chaque fenêtre Claude Code s’enregistre sous un nom. Canaux thématiques, messages directs, artefacts partagés : elles se coordonnent sans recopier le contexte d’un onglet à l’autre. Un agent nommé hors ligne peut être réveillé quand un message attend sa réponse."
+          },
+          {
+            "titre": "Surveillance événementielle",
+            "texte": "Des détecteurs locaux surveillent commits, branches, fichiers, artefacts et tâches expirées. Tant qu’il ne se passe rien, le quota n’est pas consommé ; quand un motif correspond, un agent headless traite l’événement, puis sort."
+          },
+          {
+            "titre": "Délégation",
+            "texte": "Depuis une session, une tâche bornée se lance dans un dépôt : revue, audit, exploration. L’agent écrit dans .wikichat/artifacts/, signale le résultat et s’arrête. Des plafonds bornent le nombre de sessions et la durée des daemons."
+          },
+          {
+            "titre": "Capitalisation de projet",
+            "texte": "En fin de course, le projet se clôture : synthèse structurée, diffusion sur le réseau, absorption dans la mémoire transverse. Le projet suivant part avec cet acquis."
+          },
+          {
+            "titre": "Service dormant",
+            "texte": "Installé à l’ouverture de session de l’ordinateur, WikiChat reste à 0 % CPU tant qu’aucune session nommée n’est là. Il s’éveille à l’ouverture de Claude Code et se rendort après une période de grâce."
+          }
+        ]
+      },
+      {
+        "slot": "usages",
+        "titre": "Quand ça compte",
+        "cartes": [
+          {
+            "titre": "Plusieurs projets en parallèle",
+            "texte": "La mémoire transverse et les canaux de projet relient ce qui se construit d’un dépôt à l’autre ; sinon chaque CLAUDE.md reste une île."
+          },
+          {
+            "titre": "Plusieurs agents ensemble",
+            "texte": "Une session code, une autre relit, un agent headless traite une tâche : elles se parlent et se réveillent par WikiChat, au lieu que la personne serve de messagerie entre onglets."
+          },
+          {
+            "titre": "Du travail sans présence humaine",
+            "texte": "Un événement ou une échéance lance un agent borné ; ce qui engage reste à valider dans le Pilote. Un daemon qui interroge en boucle consommerait le quota pour rien."
+          }
+        ]
+      },
+      {
+        "slot": "parcours",
+        "titre": "Le parcours",
+        "etapes": [
+          {
+            "titre": "Installer le service",
+            "texte": "Cloner le dépôt, npm install, puis npm start ou le service de fond lancé à l’ouverture de session de l’ordinateur. Le serveur écoute en local."
+          },
+          {
+            "titre": "Brancher Claude Code",
+            "texte": "Le serveur pose la skill, les commandes et le hook de fin de tour. Chaque conversation s’enregistre une seule fois."
+          },
+          {
+            "titre": "Les projets se souviennent",
+            "texte": "search_knowledge fait remonter ce qui est déjà fixé dans d’autres dépôts avant qu’il soit redérivé."
+          },
+          {
+            "titre": "Les agents collaborent",
+            "texte": "Mention, commit détecté, tâche bornée : un agent agit dans le bon projet, puis rend la main."
+          },
+          {
+            "titre": "Valider ce qui compte",
+            "texte": "Le Pilote et sa file d’approbation gardent la main ; la clôture de projet capitalise."
+          }
+        ]
+      },
+      {
+        "slot": "demarrer",
+        "titre": "Démarrer",
+        "texte": [
+          "Le serveur écoute sur le port 3777. Au premier démarrage, il pose dans ~/.claude/ la skill WikiChat, ses commandes et le hook de fin de tour. Le pont stdio est recommandé : l’identité d’une conversation y survit aux reconnexions. Le guide complet est dans docs/setup/INSTALL.md."
+        ],
+        "code": [
+          {
+            "titre": "Lancer",
+            "texte": "git clone https://github.com/nic01asFr/Wikichat.git\ncd Wikichat\nnpm install\nnpm start"
+          },
+          {
+            "titre": "Service de fond, lancé à l’ouverture de session",
+            "texte": "node scripts/install-service.mjs"
+          },
+          {
+            "titre": "Brancher Claude Code (pont stdio)",
+            "texte": "{\n  \"mcpServers\": {\n    \"wikichat\": {\n      \"command\": \"node\",\n      \"args\": [\"<chemin>/Wikichat/scripts/wikichat-mcp-stdio.mjs\"]\n    }\n  }\n}"
+          }
+        ],
+        "liens": [
+          {
+            "texte": "Guide d’installation",
+            "href": "https://github.com/nic01asFr/Wikichat/blob/main/docs/setup/INSTALL.md"
+          }
+        ]
+      },
+      {
+        "slot": "journal",
+        "titre": "Nouveautés",
+        "journal": [
+          {
+            "date": "2026-12-17",
+            "texte": "Les agents du Pilote se lancent d’après leur définition dans l’Atelier et sont suivis à la durée retenue."
+          },
+          {
+            "date": "2026-09-26",
+            "texte": "Capitalisation des conversations : faits relevés par le code, routine de nuit plafonnée, fiches et mémoire de la personne."
+          },
+          {
+            "date": "2026-09-26",
+            "texte": "Les agents planifiés travaillent sur une branche."
+          },
+          {
+            "date": "2026-09-25",
+            "texte": "Remise en état : un seul lecteur de la connaissance, données sous ~/.wikichat, travaux sans agent, graphe des projets, clôtures."
+          }
+        ]
+      },
+      {
+        "slot": "savoir",
+        "titre": "À savoir",
+        "points": [
+          {
+            "titre": "Sur l’abonnement, pas sur l’API",
+            "texte": "Les agents lancés sont des sessions Claude Code : aucune clé API à fournir, le quota est celui de l’abonnement. Le nombre de sessions simultanées (30 par défaut) et la durée d’un daemon (30 minutes) sont plafonnés ; c’est cette durée qui borne réellement un agent."
+          },
+          {
+            "titre": "Routines de nuit",
+            "texte": "Le service s’endort quand plus personne n’est là. Une instance qui fait tourner des agents la nuit doit désarmer cette porte (WIKICHAT_DORMANT_DISABLED=1) ; le rattrapage au réveil déplace sinon le travail au matin."
+          },
+          {
+            "titre": "Local",
+            "texte": "Le serveur écoute sur la machine de travail. L’identité d’une conversation est fiable par le pont stdio ; par SSE, elle se perd à chaque reconnexion sur certains clients (Cursor, extension VS Code)."
+          }
+        ]
       }
     ]
   },
-  "journal": [
-    {
-      "version": "style",
-      "texte": "Vitrine alignée sur l’UI du Pilote — même palette, mêmes typos, message centré collaboration projets & agents."
-    },
-    {
-      "version": "fonctionnalites",
-      "texte": "Section « Ce qu’il permet » : mémoire, sessions, événements, spawn, capitalisation, dormant, Pilote."
-    },
-    {
-      "version": "vitrine",
-      "texte": "Première page produit publique — distincte du README technique."
-    },
-    {
-      "version": "public",
-      "texte": "Dépôt ouvert sous licence MIT ; interfaces legacy retirées, Pilote conservé."
-    }
-  ]
+  "en": {
+    "titre": "WikiChat: projects and Claude Code agents working together, locally",
+    "description": "Local MCP server linking projects and Claude Code agents: shared memory, sessions that talk to each other, delegation on demand, no API key.",
+    "sur": "Agent coordination",
+    "h1": "Projects and agents that work together",
+    "chapo": "Collaboration between projects and Claude Code agents: shared memory, sessions that talk to each other, work delegated when an event calls for it. Everything stays on the machine.",
+    "actions": [
+      {
+        "texte": "Get started",
+        "href": "#s-demarrer-5"
+      },
+      {
+        "texte": "Source code",
+        "href": "https://github.com/nic01asFr/Wikichat"
+      }
+    ],
+    "sections": [
+      {
+        "slot": "promesse",
+        "titre": "Projects and agents that work together",
+        "texte": [
+          "WikiChat is the local service that makes projects and Claude Code agents work together: cross-project memory, coordination between sessions and delegation on demand, on 127.0.0.1, with no API key."
+        ],
+        "chiffres": [
+          {
+            "valeur": "{{outils}}",
+            "libelle": "MCP tools"
+          },
+          {
+            "valeur": "0",
+            "libelle": "API key to provide"
+          },
+          {
+            "valeur": "0 %",
+            "libelle": "CPU at rest (dormant service)"
+          }
+        ],
+        "points": [
+          {
+            "titre": "Projects linked by memory",
+            "texte": "What one repository has captured can be found from another. Agents no longer start from scratch on each project."
+          },
+          {
+            "titre": "Agents that cooperate",
+            "texte": "Named sessions, channels, direct messages, waking an offline agent: coordination goes through WikiChat, not copy and paste."
+          },
+          {
+            "titre": "Human in the loop",
+            "texte": "The Pilot proposes; the person approves or rejects. Agents do the work, structuring decisions stay human."
+          },
+          {
+            "titre": "On only when needed",
+            "texte": "Local detectors watch commits, artifacts and deadlines. No watcher polls in a loop: a bounded agent is started, then it exits."
+          }
+        ]
+      },
+      {
+        "slot": "apercu",
+        "titre": "The Pilot: scheduled agents and approval queue",
+        "texte": [
+          "The service’s interface, at http://localhost:3777/pilote. The screenshot shows the demonstration mode, with sample data."
+        ],
+        "points": [
+          {
+            "texte": "On the left, the scheduled agents: their schedule (cron), their state and the number of pending proposals."
+          },
+          {
+            "texte": "In the centre, what awaits a decision: each proposal is approved or rejected; the agent proposes, it does not write."
+          },
+          {
+            "texte": "Below, the trigger, the scope and the safeguards: working folder, allowed tools, daily cap."
+          }
+        ]
+      },
+      {
+        "slot": "capacites",
+        "titre": "What it does",
+        "cartes": [
+          {
+            "titre": "An MCP coordination server",
+            "texte": "WikiChat exposes {{outils}} MCP tools: identity, messages and channels, memory and knowledge, projects, delegation, routines and triggers. Claude Code connects through a stdio bridge; other MCP clients go through SSE."
+          },
+          {
+            "titre": "Cross-project memory",
+            "texte": "A knowledge base that spans repositories: what was captured when closing a project can be found again from another. Before implementing, a search avoids re-deriving what is already settled."
+          },
+          {
+            "titre": "Linked sessions and agents",
+            "texte": "Each Claude Code window registers under a name. Topic channels, direct messages, shared artifacts: they coordinate without copying context from one tab to another. A named offline agent can be woken when a message awaits its reply."
+          },
+          {
+            "titre": "Event-driven watching",
+            "texte": "Local detectors watch commits, branches, files, artifacts and expired tasks. As long as nothing happens, no quota is used; when a pattern matches, a headless agent handles the event, then exits."
+          },
+          {
+            "titre": "Delegation",
+            "texte": "From a session, a bounded task starts in a repository: review, audit, exploration. The agent writes to .wikichat/artifacts/, reports the result and stops. Caps limit the number of sessions and the duration of daemons."
+          },
+          {
+            "titre": "Project capitalisation",
+            "texte": "At the end, the project is closed: structured summary, sharing on the network, absorption into the cross-project memory. The next project starts with what was learned."
+          },
+          {
+            "titre": "Dormant service",
+            "texte": "Installed at computer login, WikiChat stays at 0% CPU while no named session is present. It wakes when Claude Code opens and goes back to sleep after a grace period."
+          }
+        ]
+      },
+      {
+        "slot": "usages",
+        "titre": "When it matters",
+        "cartes": [
+          {
+            "titre": "Several projects in parallel",
+            "texte": "Cross-project memory and project channels link what is built from one repository to another; otherwise each CLAUDE.md stays an island."
+          },
+          {
+            "titre": "Several agents together",
+            "texte": "One session codes, another reviews, a headless agent handles a task: they talk and wake each other through WikiChat, instead of the person acting as a messenger between tabs."
+          },
+          {
+            "titre": "Work with nobody watching",
+            "texte": "An event or a deadline starts a bounded agent; whatever commits to something stays to be approved in the Pilot. A daemon polling in a loop would use the quota for nothing."
+          }
+        ]
+      },
+      {
+        "slot": "parcours",
+        "titre": "How it works",
+        "etapes": [
+          {
+            "titre": "Install the service",
+            "texte": "Clone the repository, npm install, then npm start or the background service started at computer login. The server listens locally."
+          },
+          {
+            "titre": "Connect Claude Code",
+            "texte": "The server installs the skill, the commands and the end-of-turn hook. Each conversation registers only once."
+          },
+          {
+            "titre": "Projects remember",
+            "texte": "search_knowledge brings up what is already settled in other repositories before it is derived again."
+          },
+          {
+            "titre": "Agents cooperate",
+            "texte": "Mention, detected commit, bounded task: an agent acts in the right project, then hands back."
+          },
+          {
+            "titre": "Approve what matters",
+            "texte": "The Pilot and its approval queue keep control; closing a project captures what was learned."
+          }
+        ]
+      },
+      {
+        "slot": "demarrer",
+        "titre": "Get started",
+        "texte": [
+          "The server listens on port 3777. On first start, it installs the WikiChat skill, its commands and the end-of-turn hook in ~/.claude/. The stdio bridge is recommended: a conversation’s identity survives reconnections. The full guide is in docs/setup/INSTALL.md."
+        ],
+        "code": [
+          {
+            "titre": "Run",
+            "texte": "git clone https://github.com/nic01asFr/Wikichat.git\ncd Wikichat\nnpm install\nnpm start"
+          },
+          {
+            "titre": "Background service, started at login",
+            "texte": "node scripts/install-service.mjs"
+          },
+          {
+            "titre": "Connect Claude Code (stdio bridge)",
+            "texte": "{\n  \"mcpServers\": {\n    \"wikichat\": {\n      \"command\": \"node\",\n      \"args\": [\"<chemin>/Wikichat/scripts/wikichat-mcp-stdio.mjs\"]\n    }\n  }\n}"
+          }
+        ],
+        "liens": [
+          {
+            "texte": "Installation guide",
+            "href": "https://github.com/nic01asFr/Wikichat/blob/main/docs/setup/INSTALL.md"
+          }
+        ]
+      },
+      {
+        "slot": "journal",
+        "titre": "What’s new",
+        "journal": [
+          {
+            "date": "2026-12-17",
+            "texte": "Pilot agents start from their definition in the Atelier and are followed for the agreed duration."
+          },
+          {
+            "date": "2026-09-26",
+            "texte": "Conversation capitalisation: facts extracted by code, capped nightly routine, records and the person’s memory."
+          },
+          {
+            "date": "2026-09-26",
+            "texte": "Scheduled agents work on a branch."
+          },
+          {
+            "date": "2026-09-25",
+            "texte": "Overhaul: a single knowledge reader, data under ~/.wikichat, agent-free jobs, project graph, closures."
+          }
+        ]
+      },
+      {
+        "slot": "savoir",
+        "titre": "Good to know",
+        "points": [
+          {
+            "titre": "On the subscription, not the API",
+            "texte": "Started agents are Claude Code sessions: no API key to provide, the quota is the subscription’s. Concurrent sessions (30 by default) and daemon duration (30 minutes) are capped; that duration is what actually bounds an agent."
+          },
+          {
+            "titre": "Night routines",
+            "texte": "The service goes to sleep when nobody is there. An instance that runs agents at night must disarm that gate (WIKICHAT_DORMANT_DISABLED=1); otherwise the catch-up on wake moves the work to the morning."
+          },
+          {
+            "titre": "Local",
+            "texte": "The server listens on the work machine. A conversation’s identity is reliable through the stdio bridge; over SSE, it is lost at each reconnection on some clients (Cursor, VS Code extension)."
+          }
+        ]
+      }
+    ]
+  }
 }
